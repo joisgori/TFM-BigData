@@ -1,0 +1,50 @@
+version: 2
+
+models:
+  - name: mart_conversion_funnel
+    description: "KPIs de conversión búsqueda→reserva por múltiples dimensiones. Tabla principal para dashboard ejecutivo."
+    columns:
+      - name: dimension
+        description: "Dimensión de análisis: device_type, travel_segment, is_package, season"
+        data_tests:
+          - not_null
+      - name: conversion_rate_pct
+        description: "Tasa de conversión en porcentaje"
+        data_tests:
+          - not_null
+
+  - name: mart_travel_segments
+    description: "Comportamiento detallado por segmento de viajero. Solo reservas confirmadas."
+    columns:
+      - name: travel_segment
+        description: "Tipo de viajero: solo, couple, family, group"
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ['solo', 'couple', 'family', 'group']
+      - name: avg_length_of_stay
+        description: "Duración media de estancia en días"
+
+  - name: mart_booking_patterns
+    description: "Tendencias mensuales de búsqueda y reserva. Alimenta análisis de estacionalidad."
+    columns:
+      - name: year
+        description: "Año de la búsqueda"
+        data_tests:
+          - not_null
+      - name: month
+        description: "Mes de la búsqueda"
+        data_tests:
+          - not_null
+
+  - name: mart_hotel_performance
+    description: "Rendimiento por mercado hotelero. Alimenta dashboard geográfico."
+    columns:
+      - name: hotel_market
+        description: "Identificador del mercado hotelero"
+      - name: conversion_rate_pct
+        description: "Tasa de conversión del mercado"
+      - name: total_bookings
+        description: "Total de reservas confirmadas"
+        data_tests:
+          - not_null
