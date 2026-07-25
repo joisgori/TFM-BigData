@@ -1,0 +1,50 @@
+version: 2
+
+sources:
+  - name: silver
+    description: "Capa Silver generada por Spark Job 02"
+    tables:
+      - name: train
+        description: "Búsquedas y reservas hoteleras procesadas y enriquecidas"
+
+  - name: bronze
+    description: "Capa Bronze generada por Spark Job 01"
+    tables:
+      - name: destinations
+        description: "Features de destinos hoteleros (150 componentes PCA)"
+
+models:
+  - name: stg_searches
+    description: "Staging de búsquedas hoteleras. Una fila por evento de búsqueda o reserva."
+    columns:
+      - name: user_id
+        description: "Identificador único del usuario"
+        tests:
+          - not_null
+      - name: is_booking
+        description: "1 si es reserva confirmada, 0 si es solo búsqueda"
+        tests:
+          - not_null
+          - accepted_values:
+              values: [0, 1]
+      - name: booking_window
+        description: "Días entre la búsqueda y el checkin"
+      - name: travel_segment
+        description: "Segmento de viaje: solo, couple, family, group"
+        tests:
+          - accepted_values:
+              values: ['solo', 'couple', 'family', 'group']
+      - name: device_type
+        description: "Dispositivo usado: mobile o desktop"
+        tests:
+          - accepted_values:
+              values: ['mobile', 'desktop']
+
+  - name: stg_destinations
+    description: "Staging de destinos hoteleros con features PCA"
+    columns:
+      - name: srch_destination_id
+        description: "Identificador único del destino"
+        tests:
+          - not_null
+          - unique

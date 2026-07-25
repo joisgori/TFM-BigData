@@ -1,0 +1,28 @@
+expedia_analytics:
+  target: local
+  outputs:
+
+    # ─────────────────────────────────────────
+    # ENTORNO LOCAL — DuckDB sobre Parquet
+    # ─────────────────────────────────────────
+    local:
+      type: duckdb
+      path: "../data/expedia_dw.duckdb"
+      threads: 4
+      # DuckDB lee directamente los Parquet de Silver
+      # sin necesidad de cargar datos en ningún servidor
+
+    # ─────────────────────────────────────────
+    # ENTORNO CLOUD — AWS Redshift
+    # (descomentar al migrar a AWS)
+    # ─────────────────────────────────────────
+    # prod:
+    #   type: redshift
+    #   host: "{{ env_var('REDSHIFT_HOST') }}"
+    #   user: "{{ env_var('REDSHIFT_USER') }}"
+    #   password: "{{ env_var('REDSHIFT_PASSWORD') }}"
+    #   port: 5439
+    #   dbname: expedia_dw
+    #   schema: marts
+    #   threads: 8
+    #   ra3_node: true
