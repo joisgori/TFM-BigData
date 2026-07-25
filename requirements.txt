@@ -4,6 +4,7 @@ pyspark==3.5.1
 # Transformación
 dbt-core==1.8.0
 dbt-postgres==1.8.0
+psycopg2-binary==2.9.9
 
 # Utilidades
 pandas==2.2.2
