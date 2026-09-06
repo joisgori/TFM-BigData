@@ -46,3 +46,13 @@ module "emr" {
   core_instance_type       = var.emr_core_instance_type
   core_instance_count      = var.emr_core_instance_count
 }
+
+module "redshift" {
+  source             = "./modules/redshift"
+  project_name       = var.project_name
+  vpc_id             = module.vpc.vpc_id
+  vpc_cidr           = var.vpc_cidr
+  private_subnet_ids = module.vpc.private_subnet_ids
+  redshift_username  = var.redshift_username
+  redshift_password  = var.redshift_password
+}

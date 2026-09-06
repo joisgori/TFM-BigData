@@ -90,3 +90,20 @@ variable "rds_password" {
   type        = string
   sensitive   = true
 }
+
+# ──────────────────────────────────────────
+# VARIABLES DE REDSHIFT SERVERLESS
+# ──────────────────────────────────────────
+
+variable "redshift_username" {
+  description = "Usuario administrador de Redshift"
+  type        = string
+  default     = "admin"
+  sensitive   = true
+}
+
+variable "redshift_password" {
+  description = "Contraseña administrador de Redshift"
+  type        = string
+  sensitive   = true
+}

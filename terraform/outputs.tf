@@ -17,3 +17,13 @@ output "emr_cluster_id" {
   description = "ID del clúster EMR Spark"
   value       = module.emr.cluster_id
 }
+
+output "redshift_endpoint" {
+  description = "Endpoint de conexión a Redshift Serverless"
+  value       = module.redshift.redshift_endpoint
+}
+
+output "redshift_db_name" {
+  description = "Nombre de la base de datos en Redshift"
+  value       = module.redshift.redshift_db_name
+}
