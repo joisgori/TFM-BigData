@@ -12,3 +12,5 @@ pyarrow==16.1.0
 
 # Calidad de datos
 great-expectations==0.18.19
+dbt-duckdb==1.8.1
+flake8==7.1.0
