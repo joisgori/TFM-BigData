@@ -47,6 +47,7 @@ resource "aws_emr_cluster" "spark" {
     instance_profile                  = var.emr_ec2_instance_profile
     emr_managed_master_security_group = aws_security_group.emr_master.id
     emr_managed_slave_security_group  = aws_security_group.emr_core.id
+    service_access_security_group     = aws_security_group.emr_service_access.id
   }
 
   master_instance_group {
@@ -78,4 +79,26 @@ resource "aws_emr_cluster" "spark" {
   tags = {
     Name = "${var.project_name}-spark-cluster"
   }
+}
+
+resource "aws_security_group" "emr_service_access" {
+  name        = "${var.project_name}-emr-service-access-sg"
+  description = "Security group service access EMR"
+  vpc_id      = var.vpc_id
+
+  ingress {
+    from_port       = 9443
+    to_port         = 9443
+    protocol        = "tcp"
+    security_groups = [aws_security_group.emr_master.id]
+  }
+
+  egress {
+    from_port   = 0
+    to_port     = 0
+    protocol    = "-1"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  tags = { Name = "${var.project_name}-emr-service-access-sg" }
 }

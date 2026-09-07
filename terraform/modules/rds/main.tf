@@ -41,7 +41,7 @@ resource "aws_security_group" "rds" {
 resource "aws_db_instance" "airflow" {
   identifier        = "${var.project_name}-airflow-db"
   engine            = "postgres"
-  engine_version    = "15.4"
+  engine_version    = "15.13"
   instance_class    = var.rds_instance_class
   allocated_storage = 20
   storage_type      = "gp3"
