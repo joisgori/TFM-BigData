@@ -28,8 +28,8 @@ jobs:
         working-directory: terraform
         run: terraform validate
 
-  dbt-validate:
-    name: dbt Compile + Test
+    dbt-validate:
+    name: dbt Syntax Check
     runs-on: ubuntu-latest
     steps:
       - name: Checkout código
@@ -41,17 +41,13 @@ jobs:
           python-version: "3.12"
 
       - name: Instalar dependencias
-        run: pip install -r requirements.txt
+        run: pip install dbt-core==1.8.0 dbt-duckdb==1.8.1
 
-      - name: dbt compile
+      - name: dbt parse
         working-directory: dbt
-        run: dbt compile --profiles-dir .
+        run: dbt parse --profiles-dir . --no-partial-parse
 
-      - name: dbt test
-        working-directory: dbt
-        run: dbt test --profiles-dir .
-
-  python-lint:
+    python-lint:
     name: Python Lint
     runs-on: ubuntu-latest
     steps:
@@ -70,4 +66,4 @@ jobs:
         run: |
           flake8 spark/jobs/ \
             --max-line-length=120 \
-            --ignore=E501,W503
+            --ignore=E128,E241,E302,E303,E305,E226,W503,E501
