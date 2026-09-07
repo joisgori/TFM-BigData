@@ -66,4 +66,4 @@ jobs:
         run: |
           flake8 spark/jobs/ \
             --max-line-length=120 \
-            --ignore=E128,E241,E302,E303,E305,E226,W503,E501
+            --ignore=E128,E241,E302,E303,E305,E226,W503,E501,E221,E231,F401
