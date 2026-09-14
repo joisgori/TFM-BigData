@@ -100,6 +100,26 @@ jobs:
       - name: Instalar dependencias
         run: pip install -r requirements.txt
 
+
+      - name: Generar profiles.yml
+        working-directory: dbt
+        run: |
+          cat > profiles.yml << 'EOF'
+          expedia_analytics:
+            target: prod
+            outputs:
+              prod:
+                type: redshift
+                host: ${{ secrets.REDSHIFT_HOST }}
+                user: ${{ secrets.REDSHIFT_USER }}
+                password: ${{ secrets.REDSHIFT_PASSWORD }}
+                port: 5439
+                dbname: expedia_dw
+                schema: marts
+                threads: 8
+                ra3_node: true
+          EOF
+
       - name: dbt run
         working-directory: dbt
         run: dbt run --profiles-dir . --target prod
