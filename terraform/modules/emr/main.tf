@@ -47,7 +47,7 @@ resource "aws_emr_cluster" "spark" {
     instance_profile                  = var.emr_ec2_instance_profile
     emr_managed_master_security_group = aws_security_group.emr_master.id
     emr_managed_slave_security_group  = aws_security_group.emr_core.id
-    service_access_security_group     = aws_security_group.emr_service_access.id
+    # service_access_security_group = aws_security_group.emr_service_access.id
   }
 
   master_instance_group {
