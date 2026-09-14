@@ -36,7 +36,7 @@ resource "aws_security_group" "emr_core" {
 
 resource "aws_emr_cluster" "spark" {
   name          = "${var.project_name}-spark-cluster"
-  release_label = "emr-6.15.0"
+  release_label = "emr-7.2.0"
   applications  = ["Spark", "Hadoop"]
 
   service_role     = var.emr_service_role_arn
