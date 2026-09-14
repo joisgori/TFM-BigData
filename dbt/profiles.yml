@@ -1,5 +1,5 @@
 expedia_analytics:
-  target: prod
+  target: local
   outputs:
 
     local:

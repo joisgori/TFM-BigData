@@ -1,0 +1,346 @@
+{
+  "version": 4,
+  "terraform_version": "1.16.1",
+  "serial": 149,
+  "lineage": "f646cc94-cd69-caa6-e899-325f60903af9",
+  "outputs": {},
+  "resources": [
+    {
+      "module": "module.emr",
+      "mode": "managed",
+      "type": "aws_security_group",
+      "name": "emr_master",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "arn": "arn:aws:ec2:eu-west-1:351083991138:security-group/sg-0b251e8bd9d82df10",
+            "description": "Security group nodo master EMR",
+            "egress": [
+              {
+                "cidr_blocks": [
+                  "0.0.0.0/0"
+                ],
+                "description": "",
+                "from_port": 0,
+                "ipv6_cidr_blocks": [],
+                "prefix_list_ids": [],
+                "protocol": "-1",
+                "security_groups": [],
+                "self": false,
+                "to_port": 0
+              }
+            ],
+            "id": "sg-0b251e8bd9d82df10",
+            "ingress": [
+              {
+                "cidr_blocks": [],
+                "description": "",
+                "from_port": -1,
+                "ipv6_cidr_blocks": [],
+                "prefix_list_ids": [],
+                "protocol": "icmp",
+                "security_groups": [
+                  "sg-01663c5ebd9261a52"
+                ],
+                "self": true,
+                "to_port": -1
+              },
+              {
+                "cidr_blocks": [],
+                "description": "",
+                "from_port": 0,
+                "ipv6_cidr_blocks": [],
+                "prefix_list_ids": [],
+                "protocol": "tcp",
+                "security_groups": [
+                  "sg-01663c5ebd9261a52"
+                ],
+                "self": true,
+                "to_port": 65535
+              },
+              {
+                "cidr_blocks": [],
+                "description": "",
+                "from_port": 0,
+                "ipv6_cidr_blocks": [],
+                "prefix_list_ids": [],
+                "protocol": "udp",
+                "security_groups": [
+                  "sg-01663c5ebd9261a52"
+                ],
+                "self": true,
+                "to_port": 65535
+              },
+              {
+                "cidr_blocks": [],
+                "description": "",
+                "from_port": 8443,
+                "ipv6_cidr_blocks": [],
+                "prefix_list_ids": [],
+                "protocol": "tcp",
+                "security_groups": [
+                  "sg-051069fb6c03c438f"
+                ],
+                "self": false,
+                "to_port": 8443
+              }
+            ],
+            "name": "tfm-bigdata-emr-master-sg",
+            "name_prefix": "",
+            "owner_id": "351083991138",
+            "revoke_rules_on_delete": false,
+            "tags": {
+              "Name": "tfm-bigdata-emr-master-sg"
+            },
+            "tags_all": {
+              "Environment": "dev",
+              "ManagedBy": "Terraform",
+              "Name": "tfm-bigdata-emr-master-sg",
+              "Owner": "jois-dev",
+              "Project": "TFM-BigData"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-02e15168c7e2a0383"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjo2MDAwMDAwMDAwMDAsImRlbGV0ZSI6OTAwMDAwMDAwMDAwfSwic2NoZW1hX3ZlcnNpb24iOiIxIn0=",
+          "dependencies": [
+            "module.vpc.aws_vpc.main"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.emr",
+      "mode": "managed",
+      "type": "aws_security_group",
+      "name": "emr_service_access",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "arn": "arn:aws:ec2:eu-west-1:351083991138:security-group/sg-051069fb6c03c438f",
+            "description": "Security group service access EMR",
+            "egress": [
+              {
+                "cidr_blocks": [
+                  "0.0.0.0/0"
+                ],
+                "description": "",
+                "from_port": 0,
+                "ipv6_cidr_blocks": [],
+                "prefix_list_ids": [],
+                "protocol": "-1",
+                "security_groups": [],
+                "self": false,
+                "to_port": 0
+              },
+              {
+                "cidr_blocks": [],
+                "description": "",
+                "from_port": 8443,
+                "ipv6_cidr_blocks": [],
+                "prefix_list_ids": [],
+                "protocol": "tcp",
+                "security_groups": [
+                  "sg-01663c5ebd9261a52",
+                  "sg-0b251e8bd9d82df10"
+                ],
+                "self": false,
+                "to_port": 8443
+              }
+            ],
+            "id": "sg-051069fb6c03c438f",
+            "ingress": [
+              {
+                "cidr_blocks": [],
+                "description": "",
+                "from_port": 9443,
+                "ipv6_cidr_blocks": [],
+                "prefix_list_ids": [],
+                "protocol": "tcp",
+                "security_groups": [
+                  "sg-0b251e8bd9d82df10"
+                ],
+                "self": false,
+                "to_port": 9443
+              }
+            ],
+            "name": "tfm-bigdata-emr-service-access-sg",
+            "name_prefix": "",
+            "owner_id": "351083991138",
+            "revoke_rules_on_delete": false,
+            "tags": {
+              "Name": "tfm-bigdata-emr-service-access-sg"
+            },
+            "tags_all": {
+              "Environment": "dev",
+              "ManagedBy": "Terraform",
+              "Name": "tfm-bigdata-emr-service-access-sg",
+              "Owner": "jois-dev",
+              "Project": "TFM-BigData"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-02e15168c7e2a0383"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjo2MDAwMDAwMDAwMDAsImRlbGV0ZSI6OTAwMDAwMDAwMDAwfSwic2NoZW1hX3ZlcnNpb24iOiIxIn0=",
+          "dependencies": [
+            "module.emr.aws_security_group.emr_master",
+            "module.vpc.aws_vpc.main"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.s3",
+      "mode": "managed",
+      "type": "aws_s3_bucket",
+      "name": "layers",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "index_key": "raw",
+          "schema_version": 0,
+          "attributes": {
+            "acceleration_status": "",
+            "acl": null,
+            "arn": "arn:aws:s3:::tfm-bigdata-raw-dev",
+            "bucket": "tfm-bigdata-raw-dev",
+            "bucket_domain_name": "tfm-bigdata-raw-dev.s3.amazonaws.com",
+            "bucket_prefix": "",
+            "bucket_regional_domain_name": "tfm-bigdata-raw-dev.s3.eu-west-1.amazonaws.com",
+            "cors_rule": [],
+            "force_destroy": false,
+            "grant": [
+              {
+                "id": "e11e0cc2d135fd394bcd11db8001f1b0ce854d1e6553bfe1e451fb85efb5f433",
+                "permissions": [
+                  "FULL_CONTROL"
+                ],
+                "type": "CanonicalUser",
+                "uri": ""
+              }
+            ],
+            "hosted_zone_id": "Z1BKCTXD74EZPE",
+            "id": "tfm-bigdata-raw-dev",
+            "lifecycle_rule": [],
+            "logging": [],
+            "object_lock_configuration": [],
+            "object_lock_enabled": false,
+            "policy": "",
+            "region": "eu-west-1",
+            "replication_configuration": [],
+            "request_payer": "BucketOwner",
+            "server_side_encryption_configuration": [
+              {
+                "rule": [
+                  {
+                    "apply_server_side_encryption_by_default": [
+                      {
+                        "kms_master_key_id": "",
+                        "sse_algorithm": "AES256"
+                      }
+                    ],
+                    "bucket_key_enabled": false
+                  }
+                ]
+              }
+            ],
+            "tags": {
+              "Layer": "raw",
+              "Name": "tfm-bigdata-raw"
+            },
+            "tags_all": {
+              "Environment": "dev",
+              "Layer": "raw",
+              "ManagedBy": "Terraform",
+              "Name": "tfm-bigdata-raw",
+              "Owner": "jois-dev",
+              "Project": "TFM-BigData"
+            },
+            "timeouts": null,
+            "versioning": [
+              {
+                "enabled": false,
+                "mfa_delete": false
+              }
+            ],
+            "website": [],
+            "website_domain": null,
+            "website_endpoint": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxMjAwMDAwMDAwMDAwLCJkZWxldGUiOjM2MDAwMDAwMDAwMDAsInJlYWQiOjEyMDAwMDAwMDAwMDAsInVwZGF0ZSI6MTIwMDAwMDAwMDAwMH19"
+        }
+      ]
+    },
+    {
+      "module": "module.vpc",
+      "mode": "managed",
+      "type": "aws_vpc",
+      "name": "main",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "arn": "arn:aws:ec2:eu-west-1:351083991138:vpc/vpc-02e15168c7e2a0383",
+            "assign_generated_ipv6_cidr_block": false,
+            "cidr_block": "10.0.0.0/16",
+            "default_network_acl_id": "acl-0ff9212666ac5a3a6",
+            "default_route_table_id": "rtb-01b901df2bcba2b87",
+            "default_security_group_id": "sg-048576b9bc0d3c57a",
+            "dhcp_options_id": "dopt-0cf5c019514b98afc",
+            "enable_dns_hostnames": true,
+            "enable_dns_support": true,
+            "enable_network_address_usage_metrics": false,
+            "id": "vpc-02e15168c7e2a0383",
+            "instance_tenancy": "default",
+            "ipv4_ipam_pool_id": null,
+            "ipv4_netmask_length": null,
+            "ipv6_association_id": "",
+            "ipv6_cidr_block": "",
+            "ipv6_cidr_block_network_border_group": "",
+            "ipv6_ipam_pool_id": "",
+            "ipv6_netmask_length": 0,
+            "main_route_table_id": "rtb-01b901df2bcba2b87",
+            "owner_id": "351083991138",
+            "tags": {
+              "Name": "tfm-bigdata-vpc"
+            },
+            "tags_all": {
+              "Environment": "dev",
+              "ManagedBy": "Terraform",
+              "Name": "tfm-bigdata-vpc",
+              "Owner": "jois-dev",
+              "Project": "TFM-BigData"
+            }
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJzY2hlbWFfdmVyc2lvbiI6IjEifQ=="
+        }
+      ]
+    }
+  ],
+  "check_results": [
+    {
+      "object_kind": "var",
+      "config_addr": "var.environment",
+      "status": "unknown",
+      "objects": [
+        {
+          "object_addr": "var.environment",
+          "status": "unknown"
+        }
+      ]
+    }
+  ]
+}

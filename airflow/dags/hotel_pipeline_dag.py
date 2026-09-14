@@ -42,7 +42,7 @@ PROJECT_ROOT = "/opt/airflow"
 DATA_PATH    = f"{PROJECT_ROOT}/data"
 SPARK_PATH   = f"{PROJECT_ROOT}/spark/jobs"
 DBT_PATH     = f"{PROJECT_ROOT}/dbt"
-VENV_PYTHON  = f"{PROJECT_ROOT}/.venv/bin/python3"
+VENV_PYTHON  = "python3"
 
 default_args = {
     "owner":            "jois-dev",
