@@ -89,7 +89,7 @@ def main():
     )
     logger.info("✅ Bronze/train escrito en S3")
 
-    logger.info(f"Leyendo destinations.csv...")
+    logger.info("Leyendo destinations.csv...")
     dest_df = (
         spark.read
         .option("header", "true")
