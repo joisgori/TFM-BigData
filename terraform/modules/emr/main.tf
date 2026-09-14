@@ -43,7 +43,7 @@ resource "aws_emr_cluster" "spark" {
   log_uri          = "s3://${var.log_bucket_id}/emr-logs/"
 
   ec2_attributes {
-    subnet_id                         = var.private_subnet_ids[0]
+    subnet_id                         = var.public_subnet_ids[0]
     instance_profile                  = var.emr_ec2_instance_profile
     emr_managed_master_security_group = aws_security_group.emr_master.id
     emr_managed_slave_security_group  = aws_security_group.emr_core.id

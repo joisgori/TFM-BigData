@@ -7,3 +7,7 @@ variable "log_bucket_id"           { type = string }
 variable "master_instance_type"    { type = string }
 variable "core_instance_type"      { type = string }
 variable "core_instance_count"     { type = number }
+
+variable "public_subnet_ids" {
+  type = list(string)
+}
